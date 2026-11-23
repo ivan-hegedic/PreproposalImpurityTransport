@@ -1,0 +1,55 @@
+\begin{thebibliography}{10}
+
+\bibitem{iter}
+{ITER Organization}.
+\newblock {ITER -- the way to new energy}.
+\newblock Official website of the ITER Organization, n.d.
+\newblock Accessed 15 November 2026.
+
+\bibitem{Raj2}
+S.~Raj, N.~Bisai, V.~Shankar, and A.~Sen.
+\newblock {A}rgon, neon, and nitrogen impurity transport in the edge and {SOL} regions of a {Tokamak}.
+\newblock {\em Phys. Plasmas}, 30, 2023.
+
+\bibitem{si}
+H.~Si, R.~Ding, I.~Senichenkov, et~al.
+\newblock {SOLPS-ITER} simulations of high power exhaust for {CFETR} divertor with full drifts.
+\newblock {\em Nucl. Fusion}, 62, 2022.
+
+\bibitem{sen19}
+I.~Yu. Senichenkov, E.~G. Kaveeva, E.~A. Sytova, et~al.
+\newblock On mechanisms of impurity leakage and retention in the tokamak divertor.
+\newblock {\em Plasma Phys. Control. Fusion}, 61, 2019.
+
+\bibitem{stangeby}
+P.~C. Stangeby and D.~Moulton.
+\newblock A simple analytic model of impurity leakage from the divertor and accumulation in the main scrape-off layer.
+\newblock {\em Nucl. Fusion}, 60, 2020.
+
+\bibitem{Fajardo}
+Daniel Fajardo.
+\newblock {\em {Theory-based} integrated modelling of impurity transport in tokamaks}.
+\newblock Phd thesis, Fakultät für Physik der Ludwig-Maximilians-Universität München, 2024.
+\newblock Available at \url{https://edoc.ub.uni-muenchen.de/34362/1/Fajardo_Daniel.pdf}.
+
+\bibitem{Helander}
+C.~Angioni and P.~Helander.
+\newblock {N}eoclassical transport of heavy impurities with poloidally asymmetric density distribution in tokamaks.
+\newblock {\em Plasma Phys. Control. Fusion}, 56, 2014.
+
+\bibitem{Krommes_2018}
+J.~A. Krommes.
+\newblock {P}rojection-operator methods for classical transport in magnetized plasmas. part 2. nonlinear response and the burnett equations.
+\newblock {\em Plasma Phys.}, 84, 2018.
+
+\bibitem{shah}
+K.~Shah, J.~W. Berkery, J.~E. Menard, L.~F. Delgado-Aparicio, M.~Ono, and E.~Emdee.
+\newblock {I}nvestigation of radiated-power for low aspect ratio fusion plasmas.
+\newblock {\em Plasma Phys. Control. Fusion}, 67, 2025.
+
+\bibitem{body}
+T.~Body, A.~Kallenbach, and T.~Eich.
+\newblock A simple, accurate model for detachment access.
+\newblock {\em Nucl. Fusion}, 65, 2025.
+
+\end{thebibliography}

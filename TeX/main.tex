@@ -1,0 +1,195 @@
+%! TeX program = xelatex
+
+\documentclass[a1,portrait]{a0poster}
+
+\usepackage{geometry}
+ \geometry{a1paper, left=5cm, top=5cm, right=5cm, bottom=2cm}
+\addtolength{\textwidth}{4.5cm}
+
+\usepackage{multicol}
+\columnseprule=0pt
+
+\usepackage[svgnames]{xcolor}
+\definecolor{blau100}{RGB}{0, 40, 165}
+\definecolor{blau80}{RGB}{51,83,183}
+\definecolor{ockerrot100}{RGB}{220, 96, 39}
+\definecolor{ockerrot80}{RGB}{227, 128, 82}
+\definecolor{flaschengruen100}{RGB}{42, 127, 98}
+\definecolor{flaschengruen80}{RGB}{86, 157, 133}
+\definecolor{conclusion}{RGB}{204,212,237}
+
+\usepackage{ifthen}
+\usepackage{graphicx}
+\usepackage{mwe,tikz}\usepackage[percent]{overpic}
+\usepackage{booktabs}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{amsfonts, amsmath, amsthm, amssymb, wrapfig}
+
+\usepackage{iftex}
+
+\usepackage{fontspec}
+\setmainfont{NimbusSanL-Reg.otf}[
+  Path = ./nimbus-sans/,
+  BoldFont = NimbusSanL-Bol.otf,
+  ItalicFont = NimbusSanL-RegIta.otf,
+  BoldItalicFont = NimbusSanL-BolIta.otf
+]
+
+\usepackage[most]{tcolorbox}
+\usepackage[export]{adjustbox}
+\usepackage{titlesec, needspace, nameref, enumitem, type1cm}
+\usepackage[colorlinks=true,linkcolor=blau100,citecolor=blau100,urlcolor=blau100]{hyperref}
+
+\pagestyle{empty}
+
+\setlist{leftmargin=1.3em,itemsep=0.15em,topsep=0.2em,parsep=0pt}
+
+\setlength{\columnsep}{18mm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+
+\author{Ivan Hegedić}
+\date{\today}
+
+\begin{document}
+
+\titleformat{\section}{\fontsize{26}{31}\selectfont\bfseries\color{blau100}}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{0.65em}{0.25em}
+\newcommand{\lead}[1]{\textbf{#1}}
+
+\makeatletter
+\newcommand{\sectionrule}{%
+ \ifthenelse{\equal{\@currentlabelname}{Conclusions}}
+  {}
+  {\vrule height 1pt depth 1pt width \linewidth\vskip0.4pt
+   \bigskip}%
+}
+\makeatother
+
+\title{Reduced modelling of impurity leakage from tokamak divertors}
+
+\fontsize{17}{20.5}\selectfont
+{\fontsize{48}{55}\selectfont\bfseries\color{blau100}
+Reduced modelling of impurity leakage from tokamak divertors\par}
+
+\vspace{4mm}
+
+{\fontsize{27}{33}\selectfont Effects of ionisation, charge-state evolution and transport near flow stagnation regions\par}
+
+\vspace{5mm}
+
+{\normalsize\textbf{Ivan Hegedić}\hfill Summer\,in\,the\,Lab\,Project\,Proposal\hfill \today\hfill {\textbf{\href{mailto:ivan.hegedic@epfl.ch}{ivan.hegedic@epfl.ch}}}}
+
+\vspace{4mm}
+
+{\color{blau100}\hrule height 1.5pt}
+
+\vspace{3mm}
+
+\begin{multicols}{2}
+\raggedcolumns
+
+\section{Introduction}
+
+Nuclear fusion devices have over the past decades attracted substantial scientific attention by means of providing a controlled, efficient and environmentally safe way to harness nuclear power. A well-known large-scale nuclear fusion project under construction is the ITER \cite{iter}. However, our incomplete understanding of the rich physics involved in fusion plasmas and diverse technological challenges have impeded achieving a net energy gain from fusion, but important progress has been made. One particular challenge is the immense heat load on the confinement device target walls which, unmitigated, can melt the confinement walls due to the extreme plasma temperatures necessary for attaining desired performance. It has been thoroughly documented that injecting impurities, such as argon, neon, nitrogen and krypton, reduces heat loads \cite{Raj2}. These heavy ions enable heat to be dissipated by peripheral radiation via electron shell transitions. Although impurity seeding reduces divertor heat loads, some injected nuclei reach the upstream scrape-off layer (SOL) and the plasma core.  Si et al demonstrate that a device geometry can increase upstream contamination at fixed injection, while decreasing it at matched peripheral radiated power \cite{si}.
+
+A possible starting point is to consider the position of neutral ionization relative to impurity \emph{poloidal} flow reversal \cite{sen19,stangeby}, i.e. regions of target-directed and upstream-directed motion. In a \emph{simple but dichotomic} picture, particles originating on opposite sides of a stagnation surface, i.e. on positions where the relevant mean velocity component vanishes, either return to the target or escape upstream \cite{sen19}. Diffusion, charge transitions and transport between neighbouring flux tubes can however modify the spatial impurity distribution.
+
+\begin{tcolorbox}[colback=conclusion,colframe=blau100,boxrule=1pt,arc=0mm,left=5mm,right=5mm,top=4mm,bottom=4mm]
+\lead{Central question}\par
+Under what conditions do diffusion, charge-state evolution and transport between neighbouring flux tubes invalidate leakage predictions based on the position of the ionisation source relative to impurity-flow stagnation surfaces? Can we conceive a reduced theoretical model which predicts the resulting upstream impurity inventory across different injection locations or geometries without configuration-specific retuning?
+\end{tcolorbox}
+
+\lead{Hypothesis:} The escaping impurity fraction is determined by the spatial overlap of the ionisation source with an escape-probability distribution. Diffusion and charge-state evolution can smooth-out or modify the sharp division between target-directed and upstream-directed transport, changing both upstream inventory and radiation efficiency. Combining this escape calculation with charge-resolved radiation can explain why rankings at fixed injection differ from rankings at matched exhaust performance.
+
+\section{Research objectives}
+
+\begin{enumerate}
+\item[(1)] Deriving and testing a criterion for breakdown of the sharp stagnation approximation while retaining pressure-driven diffusion, charge-state evolution and exchanges between neighbouring flux tubes.
+\item[(2)] Predicting charge-resolved redistribution, upstream inventory and divertor radiation per injected nucleus for one reference impurity.
+\item[(3)] Validating transfer to a second injection location or geometry with the same closure parameters, and quantifying dependence on perpendicular transport.
+\item[(4)] On available self-consistent background scans, comparing fixed-injection cases with configurations matching peak target heat load and peripheral radiation as a separate diagnostic.
+\end{enumerate}
+
+\lead{Proposed scope:} We use an existing TCV edge-plasma database if suitable fields and seeded cases are available; otherwise, we use one established accessible database. We start with neon impurity and two source locations on one equilibrium. A second equilibrium is the principal test of the geometry-aspect of our model. Subsequently, we may test whether the same model can also predict transport of argon impurity (if time permits).
+
+\section{First formulation of the reduced theoretical model}
+
+The finalised model should be able to evolve all charge-states on a particular set of coupled flux tubes, with magnetic fields and prescribed mean drifts obtained from the selected database \cite{Fajardo}:
+\begin{equation}
+\partial_t n_j+\frac{1}{A}\partial_s(A\Gamma_{\parallel j})
++\nabla_\perp\!\cdot\boldsymbol\Gamma_{\perp j}
+=\mathcal R_j+\mathcal S_j .
+\end{equation}
+where $j$ denotes the charge-state, $s$ parametrises parallel distance and $\sum_{j=0}^{Z}\mathcal R_j=0$ conserves impurity nuclei number. In a collisional terminal-velocity limit, we can resolve the parallel motion by introducing the appropriate diffusion coefficient and drift velocity:
+\begin{align}
+\Gamma_{\parallel j}&=U_jn_j-D_{\parallel j}\partial_s n_j,\\
+D_{\parallel j}&=\frac{T_i}{m_Z\nu_{ji}},\qquad
+U_j=u_i+\frac{jeE_\parallel+F_{T,j}-\partial_s T_i}{m_Z\nu_{ji}},
+\end{align}
+where $F_{T,j}$ is the parallel collisional thermal force \cite{Helander}, and other quantities retain their usual meaning. Note that we ought to compare the omitted inertia and momentum exchange terms with these forces prior to proceeding with a particular simulation; this will provide us, among other, with the model's validity regimes. We define the ionisation optical depth as $\chi(\ell)=\int_0^\ell n_e S_0/v_0\,d\ell'$, giving a distribution proportional to $(n_e S_0/v_0)e^{-\chi}$. We compare this reduction with the neutral ionisation source from the reference calculation. We conceive our model to accommodate baffles which physically restrict escape of neutrals from the divertor region as a neutral transport aspect.
+
+As discussed, we also consider the upstream impurity inventory; to this end, we define $h_j(\mathbf{x})$ as the position-dependent probability of reaching a defined upstream boundary before the impurity is \emph{removed} from the system, with $h_j=1$ at the designated upstream escape boundary and $h_j=0$ at permanent-removal boundaries. If we let $w_j(\mathbf{x})$ denote the distribution of initial positions and charge-states, the particle-fraction of upstream escape is $\sum_{j=1}^Z\int w_j(\mathbf{x})h_j(\mathbf{x})\,\mathrm{d}V$. Evolving $h_j$ is done via the transport-exchange equation \cite{Krommes_2018}:
+\begin{equation}
+\label{eq-4}
+\mathcal L_jh_j+\sum_k Q_{jk}(h_k-h_j)=0,
+\end{equation}
+where $\mathcal{L}_j$ is the Liouville transport operator with some recycling boundaries, and $Q_{jk}$ the $j\to k$ charge-state transition rates. In a local parallel constant-diffusivity model, Eq.~(\ref{eq-4}) reads $\mathcal{L}_jh_j=U_jh_j'+D_jh_j''$, with $U$ being the mean advective velocity. For an \emph{unstable} stagnation point of our interest, $U(\ell^*)=0$, and let $a=U'(\ell^*)$; this gives the width of the transition region between predominat return and escape as $\delta\ell\sim\sqrt{D/a}$. We can then investigate how the dimensionless parameter $\delta\ell/l_S$, with $l_S$ being the source dimensions, quantitatively impacts upstream impurity inventory.
+
+\columnbreak
+
+\section{Radiation and performance comparisons}
+
+We compute radiation from the transported impurity populations,
+
+\vspace*{-0.5cm}
+
+\begin{equation}
+P_{Z,\rm div}=\int_{\rm div}n_e\sum_j n_j L_j(T_e,n_e)\,dV ,
+\end{equation}
+
+\vspace*{-0.5cm}
+
+where $L_j$ are the cooling rates \cite{shah}, while $c_Z=\sum_jn_j/n_e$ and charge fractions $y_j=n_j/\sum_kn_k$ are distinct outputs, i.e. not prescribed, so that we may compare these to the selected database.
+
+For a steady impurity population on a frozen plasma background, we define the expected total time spent upstream and the mean divertor radiation energy per nucleus, respectively,
+
+\vspace*{-0.5cm}
+
+\begin{equation}
+\tau_{\rm up}=\frac{N_{Z,\rm up}}{\dot N_{\rm inj}}\qquad\text{and}\qquad
+E_{\rm div}=\frac{P_{Z,\rm div}}{\dot N_{\rm inj}},
+\end{equation}
+
+\vspace*{-0.5cm}
+
+as well as the upstream \emph{burden} as the inventory ratio $\bar c_{Z,\rm up}=N_{Z,\rm up}/N_{e,\rm up}$, which at fixed impurity divertor radiation, satisfies (by definition):
+
+\vspace*{-0.5cm}
+
+\begin{equation}
+\bar c_{Z,\rm up}=\frac{P_{Z,\rm div}^{*}}{N_{e,\rm up}}
+\frac{\tau_{\rm up}}{E_{\rm div}}.
+\end{equation}
+
+\vspace*{-0.5cm}
+
+This motivates a testable explanation of ranking reversals, i.e., why a certain geometry may increase upstream residence but increase useful radiation yield even more.
+
+We will first test the model's transport aspect on frozen backgrounds, and then evaluate it across self-consistent seeding scans and compare cases at a common peak target heat load, upstream density and imposed input power (if available). Finally, we couple the non-uniform impurity radiation to a reduced energy and momentum balance inspired by Body et al. \cite{body}.
+
+\section{Methods of implementation}
+
+We obtain the magnetic field structure, geometry metrics, $n_e$, $T_e$, $T_i$, main-ion flows, electric field or drift fluxes, charge-resolved densities and fluxes, neutral ionisation, radiation and wall/pump boundaries from a suitable database as discussed previously, or at the least provide an explicitly idealised theory study. The main step is to implement a conservative finite-volume solver and the corresponding backward escape calculation. We derive their discretizations from a common transport operator, and retain documented atomic rates, mesh refinement and boundary conventions. We estimate cross-field closure parameters at the initial run, and then keep them fixed for prediction tests. We expect the model to obey nucleus conservation, non-negative populations, reaction-only limits, constant-drift diffusion solutions and the low-diffusion Stangeby limit. Before adding feedback mechanisms to the model, we test the implementation against a simpler problem with a known solution, and independently assess the terminal-momentum approximation using known force budgets. We compare spatial charge distributions, ionisation--flow overlap, integrated upstream flux and inventory, radiation profiles and target loading with the selected database, and report relative errors against the sharp baseline and their variation with $\Pi_D$, atomic timescales and transport uncertainty. As discussed, we use one injection location and geometry for development and reserve another for validation. We calculate volume--integrated radiation and selected spectral lines with the goal of comparing with databases.
+
+\section{Conclusion}
+
+The ultimate goal of this project is to obtain a tested breakdown criterion and finite-transport correction that improve leakage predictions across changed configurations, together with a quantitative radiation-yield/upstream-inventory interpretation. The main results of this project should contribute to the understanding of geometric and coupled-flux-tube dependencies of upstream inventory and boundary fluxes of injected impurities.
+
+\def\bibfont{\tiny}   
+\bibliographystyle{unsrt}
+\bibliography{sample}
+
+\end{multicols}
+
+\end{document}

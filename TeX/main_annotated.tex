@@ -1,0 +1,249 @@
+%! TeX program = xelatex
+
+\documentclass[a1,portrait]{a0poster}
+
+\usepackage{geometry}
+ \geometry{a1paper, left=3.2cm, top=3.2cm, right=3.2cm, bottom=3.2cm}
+% Keep the text within the declared page margins.
+
+\usepackage{multicol}
+\columnseprule=0pt
+
+\usepackage[svgnames]{xcolor}
+\definecolor{blau100}{RGB}{0, 40, 165}
+\definecolor{blau80}{RGB}{51,83,183}
+\definecolor{ockerrot100}{RGB}{220, 96, 39}
+\definecolor{ockerrot80}{RGB}{227, 128, 82}
+\definecolor{flaschengruen100}{RGB}{42, 127, 98}
+\definecolor{flaschengruen80}{RGB}{86, 157, 133}
+\definecolor{conclusion}{RGB}{204,212,237}
+
+\usepackage{ifthen}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{mwe,tikz}\usepackage[percent]{overpic}
+\usepackage{booktabs}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{amsfonts, amsmath, amsthm, amssymb, wrapfig}
+
+\usepackage{iftex}
+
+\usepackage{fontspec}
+% Prefer the supplied font files when available; otherwise use installed fonts.
+\IfFileExists{./nimbus-sans/NimbusSanL-Reg.otf}{
+\setmainfont{NimbusSanL-Reg.otf}[Path=./nimbus-sans/,
+BoldFont=NimbusSanL-Bol.otf,ItalicFont=NimbusSanL-RegIta.otf,
+BoldItalicFont=NimbusSanL-BolIta.otf]
+}{\IfFontExistsTF{NimbusSans-Regular}{
+\setmainfont{NimbusSans-Regular}[BoldFont=NimbusSans-Bold,
+ItalicFont=NimbusSans-Italic,BoldItalicFont=NimbusSans-BoldItalic]
+}{\setmainfont{Latin Modern Sans}}}
+
+\usepackage[most]{tcolorbox}
+\usepackage[export]{adjustbox}
+\usepackage{titlesec, needspace, nameref, enumitem, type1cm}
+\usepackage[colorlinks=true,linkcolor=blau100,citecolor=blau100,urlcolor=blau100]{hyperref}
+
+\pagestyle{empty}
+
+\setlist{leftmargin=1.3em,itemsep=0.15em,topsep=0.2em,parsep=0pt}
+
+\setlength{\columnsep}{18mm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+
+\author{Ivan Hegedić}
+\date{\today}
+
+\begin{document}
+
+\titleformat{\section}{\fontsize{26}{31}\selectfont\bfseries\color{blau100}}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{0.65em}{0.25em}
+\newcommand{\lead}[1]{\textbf{#1}}
+% Numbered explanations correspond to the answers accompanying this file.
+\newcommand{\explain}[2]{\par\noindent{\color{blau100}\textbf{Explanation #1.}} #2\par}
+
+\makeatletter
+\newcommand{\sectionrule}{%
+ \ifthenelse{\equal{\@currentlabelname}{Conclusions}}
+  {}
+  {\vrule height 1pt depth 1pt width \linewidth\vskip0.4pt
+   \bigskip}%
+}
+\makeatother
+
+\title{Predicting impurity leakage across divertor flow reversals}
+
+\fontsize{19}{23}\selectfont
+{\fontsize{48}{55}\selectfont\bfseries\color{blau100}
+Predicting impurity leakage across divertor flow reversals\par}
+
+\vspace{4mm}
+
+{\fontsize{27}{33}\selectfont From injection location to upstream contamination at matched exhaust performance\par}
+
+\vspace{5mm}
+
+\textbf{Ivan Hegedić}\hfill MSc thesis preproposal\hfill 15 November 2026
+
+\vspace{4mm}
+
+{\color{blau100}\hrule height 1.5pt}
+
+\vspace{3mm}
+
+\begin{multicols}{2}
+\raggedcolumns
+
+\section{Motivation and central question}
+
+A central challenge in magnetic-confinement fusion is to reduce the heat deposited on divertor targets while preserving a hot confined plasma. Injecting a small amount of an impurity species, such as neon or argon, can transfer part of the plasma energy into radiation. The location of this radiation matters: cooling the divertor is useful, whereas excessive impurity penetration into the confined plasma can increase unwanted radiation and dilute the fusion fuel.
+
+Although impurity seeding reduces divertor heat loads, some injected nuclei reach the upstream scrape-off layer (SOL), from which they may subsequently enter the confined plasma.
+\explain{1}{They supply the confined plasma with \emph{impurity nuclei}, usually carried by impurity ions. ``Upstream'' denotes the SOL nearer the main plasma, away from the target. Reaching this region does not itself mean that a particle has crossed the separatrix into the confined plasma.} Existing simulations show that a device geometry can increase upstream contamination at fixed injection while decreasing it at matched radiated power \cite{si}. A useful design criterion must therefore account for both upstream transport and peripheral radiation efficiency.
+
+A starting point is the position where neutral impurity atoms become ions relative to a reversal of the impurity poloidal flow \cite{sen19,stangeby}.
+\explain{2}{A \emph{flow reversal} is a change in the direction of the mean flow component being considered. Taking positive poloidal velocity to point upstream along a chosen leg, a negative value describes target-directed motion and a positive value upstream-directed motion. In the simple escape configuration studied here, particles on opposite sides of the reversal are carried away from it in opposite directions. Other reversals can instead bring flows together.}
+\explain{3}{A \emph{stagnation surface} is the set of positions where that flow component is zero. It appears as a point in a one-dimensional path model and often as a curve in a poloidal cross-section. The full three-dimensional velocity need not vanish there. A \emph{stagnation region} is the surrounding neighbourhood where this mean motion is slow enough that diffusion and other transport processes can compete with it. Its extent must be defined by the model rather than assumed to be a fixed geometric boundary.}
+The sharp advective approximation assigns return or escape solely from the side of this dividing surface on which an ion is born. It ignores transport across that division.
+
+\begin{tcolorbox}[colback=conclusion,colframe=blau100,boxrule=1pt,arc=0mm,left=5mm,right=5mm,top=4mm,bottom=4mm]
+\lead{Central research question}\par
+When do diffusion, changes of charge state and exchange between neighbouring flux tubes change the return-or-escape prediction based only on the mean flow direction? Can we predict this correction for another injection location or geometry without fitting a new set of transport parameters?
+\end{tcolorbox}
+\explain{4}{The earlier phrase ``finite transport'' was too vague. The intended meaning is to retain nonzero diffusion and exchange between transport paths, rather than treating the mean-flow dividing surface as uncrossable. Charge transitions can also change the velocity and collision rate experienced by a nucleus. Ordinary advection is itself transport; ``finite transport'' is not a separate named physical mechanism.}
+
+\lead{Hypothesis.} The escaping fraction depends on where ions are created relative to a region in which their probability of escape changes continuously from small to large. Predicting this probability together with the radiation emitted by each charge state may explain why geometry rankings depend on the comparison conditions.
+\explain{5}{\emph{Divertor leakage} means impurity nuclei leaving a specified divertor region toward the main SOL. It can be reported as an outward crossing rate, a net flux after subtracting returns, or a probability of reaching an upstream boundary before removal. These measures are different; each comparison must state which is used. Here the probability calculation describes first arrival upstream, while the inventory calculation also accounts for residence and return paths.}
+\explain{6}{An \emph{escape region} is not an additional physical surface. It describes positions from which a newly created ion has an appreciable probability of reaching upstream. In the sharp approximation this probability jumps from zero to one. Diffusion makes the change gradual over a transition layer: two ions born at the same position can have different outcomes. ``Source overlap'' means weighting these local escape probabilities by how many ions are actually born at each position.}
+
+\section{Research objectives}
+
+\begin{enumerate}
+\item[(1)] Deriving and testing a criterion for breakdown of the sharp stagnation approximation while retaining pressure-driven diffusion, charge-state evolution and exchanges between neighbouring flux tubes.
+\item[(2)] Predicting charge-resolved redistribution, upstream inventory and divertor radiation per injected nucleus for one reference impurity.
+\item[(3)] Validating transfer to a second injection location or geometry with the same closure parameters, and quantifying sensitivity to perpendicular transport.
+\item[(4)] On available self-consistent background scans, comparing fixed-injection cases with cases matched in peak target heat load, while using matched radiated power as a separate diagnostic comparison.
+\end{enumerate}
+
+\lead{Proposed scope.} We use an existing TCV edge-plasma database if suitable fields and seeded cases are available; otherwise, we seek another accessible reference dataset from the supervisory group. Access to suitable data must be established at the start of the project. We start with neon and two source locations on one equilibrium. A second equilibrium is the principal geometry test; argon is an optional test of whether the model also works for a different element.
+\explain{7}{Develop and test the model first for neon. If time permits, replace neon's mass, charge-state range and atomic-rate data by the corresponding argon data, then compare the prediction with an argon reference case. ``Transferability'' means that the same modelling rules remain useful without arbitrarily refitting them for argon. The physical inputs must change; the claim is not that both species have identical transport coefficients or plasma backgrounds.}
+
+\section{Reduced theoretical formulation}
+
+We evolve all charge states on a small set of coupled flux tubes, with magnetic area variation and prescribed mean drifts:
+\begin{equation}
+\partial_t n_j+\frac{1}{A}\partial_s(A\Gamma_{\parallel j})
++\nabla_\perp\!\cdot\boldsymbol\Gamma_{\perp j}
+=\mathcal R_j+\mathcal S_j .
+\end{equation}
+Here $s$ parametrises parallel distance, the flux $AB$ is constant along a magnetic tube, and $\sum_{j=0}^{Z}\mathcal R_j=0$ conserves impurity nuclei number. We treat neutrals via a separate transport model.
+
+In a collisional terminal-velocity limit, define $\Theta_i=k_BT_i$ as the ion temperature expressed in energy units. Then
+\begin{align}
+\Gamma_{\parallel j}&=U_jn_j-D_{\parallel j}\partial_s n_j,\\
+D_{\parallel j}&=\frac{\Theta_i}{m_Z\nu_{ji}},\qquad
+U_j=u_i+\frac{jeE_\parallel+F_{T,j}-\partial_s\Theta_i}{m_Z\nu_{ji}},
+\end{align}
+\explain{8}{$F_{T,j}$ is the \emph{parallel collisional thermal force per impurity ion}. A temperature gradient makes the colliding background-particle distribution asymmetric, producing a force on the impurity. It is distinct from the impurity pressure-gradient force. Its coefficient and sign must follow the chosen collision model; the ion thermal-force contribution commonly drives impurities toward hotter plasma. Here $\nu_{ji}$ is the impurity momentum-relaxation rate against main ions and $u_i$ their parallel velocity.}
+We compare neglected inertia and atomic momentum exchange with retained forces before accepting this closure. Mean poloidal velocity includes
+\[
+u_{j,\mathrm{pol}}=\frac{B_{\mathrm{pol}}}{B}u_j+v_{E,\mathrm{pol}}.
+\]
+\explain{9}{An ion can have zero velocity along the magnetic field and still move poloidally because of its $E\times B$ drift. Conversely, the poloidal projection of its parallel motion can be cancelled by that drift even when its parallel velocity is nonzero. Consequently, the positions where $u_j=0$ and where $u_{j,\mathrm{pol}}=0$ can differ. To decide motion toward or away from the divertor in the poloidal plane, we need the latter condition.}
+Initially, perpendicular transport is represented by mean drift fluxes and a conservative diffusion model.
+
+The ionization optical depth is defined as $\chi(\ell)=\int_0^\ell n_e S_0/v_0\,d\ell'$, giving a \emph{birth} distribution proportional to $(n_e S_0/v_0)e^{-\chi}$. We compare this reduction with the neutral ionization source from the reference calculation. \explain{10}{Baffles are physical structures that restrict neutral escape from the divertor. They can change where neutral atoms travel, hit a wall, return to the plasma or reach a pump, and therefore where they become ions. This is relevant because ionization on different sides of a flow reversal can lead to different escape probabilities. We retain the reference case's baffle and recycling boundaries; designing or optimizing baffles is not an additional required task. A baffle's neutral-trapping effect should not be confused with magnetic flux expansion or a universal electrical-sheath effect.}
+
+Let $h_j$ be the probability of reaching a defined upstream boundary before removal; we solve a backward transport equation including charge transitions,
+\begin{equation}
+\mathcal L_jh_j+\sum_k Q_{jk}(h_k-h_j)=0,
+\end{equation}
+with explicit recycling boundaries. In a local constant-diffusivity path model, $\mathcal Lh=Uh'+Dh''$. For an unstable reversal $U\simeq a(\ell-\ell_*),\ a>0$, the transition width is
+\begin{equation}
+\delta\ell\sim\sqrt{D_{\rm eff}/a},\qquad
+\Pi_D=\frac{D_{\rm eff}}{a\ell_S^2},
+\end{equation}
+where $\ell_S$ characterizes source variation near the reversal, and $D_{\rm eff}$ is projected consistently onto that path. The sharp approximation requires $\Pi_D\ll1$ and little source weight in the transition layer. Charge-transition ratios $Q_{jk}/a$ and inter-tube exchange times provide additional controls. We test this local estimate against the full reduced solution.
+
+\end{multicols}
+\clearpage
+{\fontsize{32}{38}\selectfont\bfseries\color{blau100}Radiation, validation and project scope\par}
+\vspace{3mm}
+\begin{multicols}{2}
+\raggedcolumns
+\section{Radiation and performance comparison}
+
+We compute radiation from the transported populations,
+\begin{equation}
+P_{Z,\rm div}=\int_{\rm div}n_e\sum_j n_j L_j(T_e,n_e)\,dV ,
+\end{equation}
+where the elemental fraction $c_Z=\sum_jn_j/n_e$ and charge fractions $y_j=n_j/\sum_kn_k$ are distinct outputs, and are not prescribed. We compare these to an established database.
+
+For a steady state at a specified injection rate, we define two responses per injected impurity nucleus:
+\begin{equation}
+\tau_{\rm up}=\frac{N_{Z,\rm up}}{\dot N_{\rm inj}},\qquad
+E_{\rm div}=\frac{P_{Z,\rm div}}{\dot N_{\rm inj}} .
+\end{equation}
+\explain{11}{$\dot N_{\rm inj}$ is the injection rate of impurity nuclei in $\mathrm{s^{-1}}$. $N_{Z,\rm up}$ is the number of impurity nuclei currently in the chosen upstream region, summed over charge states. Thus $\tau_{\rm up}$ has units of time: in a stationary injection-and-removal process it is the expected \emph{total time spent in that region per injected nucleus}, including repeated visits and assigning zero to nuclei that never arrive. It is not the transit time of a typical escaping particle. $P_{Z,\rm div}$ is impurity radiation power in the divertor, so $E_{\rm div}$ is the mean energy radiated there per injected nucleus. This energy comes from the plasma, not from energy initially carried by the injected atom. For example, $10^{18}$ upstream nuclei and injection at $10^{20}\,\mathrm{s^{-1}}$ give $\tau_{\rm up}=0.01\,\mathrm{s}$.}
+On a fixed background with linear transport these responses are independent of source amplitude. With feedback they can change with injection rate.
+
+We define the upstream \emph{burden} as the inventory ratio $\bar c_{Z,\rm up}=N_{Z,\rm up}/N_{e,\rm up}$, where $N_{e,\rm up}$ is the electron inventory in the same region. This is a region-integrated impurity-to-electron ratio, not necessarily the local separatrix concentration. At specified impurity divertor radiation $P_{Z,\rm div}^{*}$,
+\begin{equation}
+\boxed{\displaystyle
+\bar c_{Z,\rm up}=\frac{P_{Z,\rm div}^{*}}{N_{e,\rm up}}
+\frac{\tau_{\rm up}}{E_{\rm div}} .}
+\end{equation}
+This motivates a testable explanation of ranking reversals, i.e., explain why a certain geometry may increase upstream residence but increase useful radiation yield even more.
+
+\lead{Feedback hierarchy.} First, we test transport aspect of the model on frozen backgrounds, and then evaluate it across self-consistent seeding scans and compare cases at a common peak target heat load, upstream density and imposed input power (if available). If the baseline model is validated within the available time, we couple the non-uniform impurity radiation to a reduced energy and momentum balance inspired by Body et al.\ \cite{body}. \explain{12}{A ``frozen background'' means prescribed plasma density, temperature, flow and electric fields. If impurity transport is linear on that background, doubling injection doubles the calculated impurity density and radiation. Strong impurity radiation cools the plasma, however, changing ionization rates, forces, flows and radiation efficiency. The doubled-source result then need not hold. We must either recompute the background or use a separately self-consistent reference case for each seeding level. A small impurity particle fraction does not guarantee negligible cooling. Detachment must also be assessed through target particle flux and momentum loss; high radiation alone is insufficient.}
+
+\section{Implementation and validation}
+
+We obtain the magnetic field structure, geometry metrics, $n_e$, $T_e$, $T_i$, main-ion flows, electric field or drift fluxes, charge-resolved densities and fluxes, neutral ionization, radiation and wall/pump boundaries from a suitable database as discussed previously, or at the least provide an explicitly idealized theory study. The main step is to implement a conservative finite-volume solver and the corresponding backward escape calculation. We derive their discretizations from a common transport operator, and retain documented atomic rates, mesh refinement and boundary conventions. We estimate cross-field closure parameters at the initial run, and then keep them fixed for prediction tests. We expect the model to obey nucleus conservation, non-negative populations, reaction-only limits, constant-drift diffusion solutions and the low-diffusion Stangeby limit. \explain{13}{First check a simpler, known heat-balance problem: prescribe a constant impurity fraction, allow heat to travel along the field by conduction, and remove it through radiation. Under the same assumptions and boundary conditions, the numerical solution should reproduce the established conduction--radiation relation underlying the Lengyel model. This checks the heat and radiation implementation before making the impurity distribution an unknown that changes the background.}
+\explain{14}{The terminal-momentum approximation assumes collisions adjust the impurity velocity rapidly enough that acceleration can be neglected. A ``force budget'' means evaluating the individual terms of the full momentum equation from the reference simulation: friction, thermal force, electric force, pressure gradient, inertia and momentum transferred by atomic processes. We compare the omitted terms with the magnitudes of the retained terms, not just with their nearly cancelling sum. If an omitted contribution is appreciable, or relaxation is too slow, the terminal formula needs refinement.} We compare spatial charge distributions, ionization--flow overlap, integrated upstream flux and inventory, radiation profiles and target loading with the selected database, and report relative errors against the sharp baseline and their variation with $\Pi_D$, atomic timescales and transport uncertainty. As discussed, we use one injection location and geometry for development and reserve another for validation. \explain{15}{``Forward modelling'' means predicting what an actual diagnostic would observe from our calculated plasma. For a radiation chord, integrate the local emissivity along its line of sight and apply the instrument geometry and response. For a spectral line, use the relevant charge population and excitation/recombination coefficients. These synthetic signals can then be compared with measurements, rather than comparing a local model density directly with a line-integrated signal. Following a short gas puff, the signal's rise and decay can help constrain impurity arrival and residence, while its amplitude also depends on the source. Atomic kinetics and wall recycling can affect that time dependence, so a decay constant is not automatically a transport time \cite{odstrcil}.}
+
+\section{Conclusion}
+
+The ultimate goal of this project is to obtain a tested breakdown criterion and correction for diffusion, charge transitions and exchange between flux tubes that improve leakage predictions across changed configurations, together with a quantitative radiation-yield/upstream-inventory interpretation.
+
+\lead{Scope of the conclusions.}
+\explain{16}{There are three distinct steps: (i) leaving the divertor for the upstream SOL, (ii) crossing the separatrix from open to closed magnetic surfaces, and (iii) moving further inward and accumulating in the core. A nucleus can complete the first step and later return to the divertor without completing the second. Even after entering the confined plasma, its eventual profile depends on inward and outward transport there. This project primarily predicts the first step, the upstream inventory and fluxes through specified boundaries. Predicting central accumulation requires a separate confined-plasma transport model.}
+Within the 14-week schedule, resolving turbulence, developing a neoclassical core model, treating deep-detachment molecular processes and predicting L--H or X-point-radiator thresholds are optional future projects, not additional requirements for this thesis.
+
+\section{Indicative timetable, in weeks}
+\begin{enumerate}[leftmargin=3em]
+\item[\textbf{1--2:}] Data acquisition: species, boundaries and comparison conditions; reconstructing\newline sharp stagnation prediction based on the selected database.
+\item[\textbf{3--6:}] Implementation of model: escape-region scaling, implementing conservative\newline charge-resolved transport, verifying analytic limits.
+\item[\textbf{7--8:}] Tests: comparing leakage, map diffusion, charge-transition and\newline inter-tube effects on frozen backgrounds.
+\item[\textbf{9--11:}] Uncertainty and extension: assess atomic/transport sensitivities, and\newline attempt reduced feedback or a second species.
+\item[\textbf{12-14:}] Synthesis: validity limits, completing thesis.
+\end{enumerate}
+
+\section{Further proposals}
+
+A possible collaboration with the Swiss Plasma Center TCV team at EPFL could provide reference cases and diagnostic expertise; this requires agreement and data access, and is not assumed to be secured.
+
+%If the host group already has a suitable diverted-geometry turbulence model, the strongest alternative is to ask \emph{when turbulent impurity flux invalidates the mean-flow escape model}. Measure $\sum_j\langle\widetilde n_j\widetilde v_{E,r}\rangle$ and test whether a diffusion closure captures leakage. This would replace part of the radiation-coupling scope, rather than being appended as a second thesis. A later core extension could pass the predicted separatrix source to a charge-resolved confined-plasma transport model.
+
+\vspace{2mm}
+
+\begingroup
+\fontsize{15}{18}\selectfont
+\renewcommand{\refname}{Selected references}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{si} H. Si et al., \emph{SOLPS-ITER simulations of high power exhaust for CFETR divertor with full drifts}, Nucl. Fusion \textbf{62}, 026031 (2022).
+\bibitem{sen19} I. Yu. Senichenkov et al., \emph{On mechanisms of impurity leakage and retention in the tokamak divertor}, Plasma Phys. Control. Fusion \textbf{61}, 045013 (2019).
+\bibitem{stangeby} P. C. Stangeby and D. Moulton, \emph{A simple analytic model of impurity leakage from the divertor and accumulation in the main scrape-off layer}, Nucl. Fusion \textbf{60}, 106005 (2020).
+\bibitem{sen25} I. Yu. Senichenkov et al., \emph{Comparison of divertor seed impurity gases retention efficiency by SOLPS-ITER modeling}, Nucl. Fusion \textbf{65}, 056042 (2025).
+\bibitem{body} T. Body, A. Kallenbach and T. Eich, \emph{A simple, accurate model for detachment access}, arXiv:2504.05486v2 (2025).
+\bibitem{odstrcil} T. Odstrčil et al., \emph{The dependence of the impurity transport on the dominant turbulent regime in ELM-y H-mode discharges}, arXiv:2004.10907 (2020), Apps. A--B.
+\end{thebibliography}
+\endgroup
+
+% References are embedded above so this file needs no external .bib file.
+
+\end{multicols}
+
+\end{document}
